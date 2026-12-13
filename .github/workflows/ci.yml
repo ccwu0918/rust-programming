@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: 檢查排版
+        run: cargo fmt --all --check
+
+      - name: clippy（參考解答與練習題都要沒有警告）
+        run: |
+          cargo clippy --workspace --all-targets --features solution -- -D warnings
+          cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: 參考解答必須通過全部測試
+        run: cargo test --workspace --features solution
+
+      - name: 範例程式都能編譯
+        run: cargo build --workspace --examples
+
+      - name: 筆記本與教材同步
+        run: |
+          python3 tools/gen_notebooks.py
+          git diff --exit-code notebooks/

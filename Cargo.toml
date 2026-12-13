@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "ch00-hello",
+    "ch01-types-operators",
+    "ch02-input-output",
+    "ch03-control-flow",
+    "ch04-ownership",
+    "ch05-collections",
+    "ch06-functions-closures",
+    "ch07-structs-impl",
+    "ch08-enums-matching",
+    "ch09-traits-generics",
+    "ch10-errors-files",
+    "ch11-project-rlc",
+    "ch12-concurrency",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"

@@ -1,0 +1,11 @@
+[package]
+name = "ch00-hello"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "第 0 章：從 C／C++ 到 Rust — Cargo 與第一個程式"
+
+[features]
+# cargo test --features solution 會改用參考解答
+solution = []

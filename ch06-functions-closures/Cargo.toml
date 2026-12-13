@@ -1,0 +1,11 @@
+[package]
+name = "ch06-functions-closures"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "第 6 章：函式、Result 與閉包"
+
+[features]
+# cargo test --features solution 會改用參考解答
+solution = []

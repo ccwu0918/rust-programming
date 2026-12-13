@@ -1,0 +1,11 @@
+[package]
+name = "ch09-traits-generics"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "第 9 章：trait 與泛型 — 沒有繼承的物件導向"
+
+[features]
+# cargo test --features solution 會改用參考解答
+solution = []
